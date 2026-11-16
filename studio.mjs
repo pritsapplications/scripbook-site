@@ -292,13 +292,14 @@ footer .sp{margin:0 9px;opacity:.35}
   <div class="inner">
     <div class="split">
       <div>
-        <div class="reveal"><div class="kicker">iOS and Android · coming soon</div>
+        <div class="reveal"><div class="kicker">On the App Store · Android coming soon</div>
         <h2>ScripBook</h2></div>
         <div class="reveal d1"><p class="lede">Your money, on a calendar. Most budget apps hand you
         a list and hope you enjoy scrolling. ScripBook puts what you spent on the day you spent it
         and colors each day by how heavy it was, so the expensive week shows up before you've read a
         single number. Nothing leaves your phone: no accounts, no servers, no tracking.</p>
-        <div class="cta"><a class="btn" href="/scripbook/">Read about ScripBook</a></div></div>
+        <div class="cta"><a class="btn" href="https://apps.apple.com/us/app/scripbook/id6821478489">Get it on the App Store</a>
+        <a class="btn ghost" href="/scripbook/">Read about ScripBook</a></div></div>
       </div>
       <div class="reveal d2"><div class="month">${month}</div>
       <div class="leg"><span>Quiet</span><i></i><span>Heavy</span></div></div>
