@@ -113,12 +113,29 @@ for (let d = 1; d <= 28; d++) {
     : `<div class="d" style="--i:${d}"><s>${d}</s></div>`;
 }
 
-// Chronax's own chart: every rep of a session in order, the fastest one lit.
-// Graphite bars and a single accent, which is the app's entire design rule.
-const REPS = [58,71,49,66,80,44,62,75,53,69,41,64,57,73,47,61,86,52,68,55,
-              63,45,70,59,77,50,65,43,72,56];
-const reps = REPS.map((h,i)=>
-  `<b style="--h:${h}%;--i:${i}${h===Math.min(...REPS)?';background:var(--accent)':''}"></b>`
+// Chronax's roster. A reaction test is not one thing, and thirteen marks say
+// that faster than a sentence can. Only the marks that are targets carry the
+// accent, which is the app's entire design rule: color means signal.
+const CXP = 'fill="none" stroke="currentColor" stroke-width="2.2"';
+const CX_MARKS = [
+  `<rect x="5" y="5" width="14" height="14" fill="var(--accent)"/>`,
+  `<rect x="3" y="5" width="8" height="14" fill="var(--accent)"/><rect x="13" y="5" width="8" height="14" ${CXP}/>`,
+  `<rect x="3" y="3" width="8" height="8" fill="var(--accent)"/><rect x="13" y="3" width="8" height="8" ${CXP}/><rect x="3" y="13" width="8" height="8" ${CXP}/><rect x="13" y="13" width="8" height="8" ${CXP}/>`,
+  `<rect x="3" y="4" width="18" height="4" fill="var(--accent)"/><rect x="3" y="10" width="18" height="4" ${CXP}/><rect x="3" y="16" width="18" height="4" ${CXP}/>`,
+  `<circle cx="7" cy="8" r="4" ${CXP}/><path d="M17 4 L21 12 L13 12 Z" ${CXP}/><rect x="8" y="15" width="8" height="7" fill="var(--accent)"/>`,
+  `<path d="M4 7 L8 12 L4 17" ${CXP}/><path d="M11 7 L15 12 L11 17" ${CXP}/><path d="M20 7 L16 12 L20 17" fill="none" stroke="var(--accent)" stroke-width="2.2"/>`,
+  `<rect x="3" y="9" width="5" height="6" fill="var(--accent)"/><path d="M12 6 A7 7 0 0 1 12 18" ${CXP}/><path d="M16 3 A11 11 0 0 1 16 21" ${CXP}/>`,
+  `<rect x="9" y="4" width="6" height="16" fill="var(--accent)"/><path d="M4 8 V16 M20 8 V16" ${CXP}/>`,
+  `<circle cx="12" cy="12" r="2.2" fill="currentColor"/><rect x="1" y="9" width="5" height="6" fill="var(--accent)"/><rect x="18" y="9" width="5" height="6" ${CXP}/>`,
+  `<circle cx="4" cy="4" r="2.4" fill="var(--accent)"/><circle cx="12" cy="12" r="2.4" fill="var(--accent)"/><circle cx="20" cy="4" r="2.4" ${CXP}/><circle cx="4" cy="20" r="2.4" ${CXP}/><circle cx="20" cy="20" r="2.4" ${CXP}/>`,
+  `<rect x="3" y="15" width="6" height="6" fill="var(--accent)"/><rect x="9" y="9" width="6" height="6" ${CXP}/><rect x="15" y="3" width="6" height="6" ${CXP}/>`,
+  `<path d="M3 16 C 8 4, 16 20, 21 8" ${CXP}/><circle cx="15" cy="12" r="4.5" fill="none" stroke="var(--accent)" stroke-width="2.2"/>`,
+  `<rect x="3" y="7" width="6" height="10" fill="var(--accent)"/><path d="M19 3 V21" ${CXP}/><path d="M11 12 H16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/>`,
+];
+const CX_NAMES = ["Simple","Go / No-Go","Choice","Color","Shape","Flanker","Audio",
+  "Haptic","Peripheral","Sweep","Sequence","Track","Predict"];
+const roster = CX_MARKS.map((m, i) =>
+  `<i style="--i:${i}" title="${CX_NAMES[i]}"><svg viewBox="0 0 24 24" width="26" height="26">${m}</svg></i>`
 ).join("");
 
 const html = `<!doctype html>
@@ -223,13 +240,15 @@ transition:opacity .5s,transform .5s;transition-delay:calc(var(--i)*19ms)}
 .d u b{display:block}
 /* Spelling out what the colors mean, so the month reads as a scale rather
    than as decoration. */
-.reps{display:flex;align-items:flex-end;gap:4px;height:188px;max-width:400px;
-border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);padding-bottom:1px}
-.reps b{flex:1;height:0;border-radius:1px;background:color-mix(in srgb,var(--ink) 24%,transparent);
-transition:height .8s cubic-bezier(.4,0,.2,1);transition-delay:calc(var(--i)*22ms)}
-.on .reps b{height:var(--h)}
-.repleg{display:flex;justify-content:space-between;margin-top:12px;max-width:400px}
-.repleg span{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;
+.roster{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:400px}
+.roster i{aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:var(--ink);
+border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:4px;
+opacity:0;transform:translateY(8px);
+transition:opacity .5s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.4,0,.2,1),border-color .8s;
+transition-delay:calc(var(--i)*42ms)}
+.in .roster i{opacity:1;transform:none}
+.rosterleg{display:flex;justify-content:space-between;margin-top:14px;max-width:400px}
+.rosterleg span{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;
 color:color-mix(in srgb,var(--ink) 42%,transparent)}
 .leg{display:flex;align-items:center;gap:10px;margin-top:14px;max-width:400px;
 font:400 10.5px "IBM Plex Mono",monospace;letter-spacing:.11em;text-transform:uppercase;
@@ -357,8 +376,8 @@ footer .sp{margin:0 9px;opacity:.35}
         no claim to be medicine.</p>
         <div class="cta"><a class="btn" href="/chronax/">Read about Chronax</a></div></div>
       </div>
-      <div class="reveal d2"><div class="reps">${reps}</div>
-      <div class="repleg"><span>One session, every rep</span><span>Fastest lit</span></div></div>
+      <div class="reveal d2"><div class="roster">${roster}</div>
+      <div class="rosterleg"><span>Thirteen drills</span><span>Targets lit</span></div></div>
     </div>
   </div>
 </section>
