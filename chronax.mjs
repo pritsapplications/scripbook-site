@@ -1,8 +1,8 @@
 import fs from "node:fs";
 
 // The ScripBook page repaints through eight palettes as you scroll, because
-// ScripBook's feature is that you choose its colour. Chronax's rule is the
-// opposite and stricter: colour is reserved for signal, and the only
+// ScripBook's feature is that you choose its color. Chronax's rule is the
+// opposite and stricter: color is reserved for signal, and the only
 // saturated thing in the whole app is the stimulus. So this is the one page
 // on the site that refuses to repaint. Graphite throughout, one lime, and the
 // lime only ever appears on something you are meant to react to.
@@ -41,14 +41,14 @@ const G = (body) =>
 const P2 = `fill="none" stroke="currentColor" stroke-width="2.2"`;
 const DRILLS = [
   ["Simple", "One target, one tap. The benchmark.", G(`<rect x="5" y="5" width="14" height="14" fill="${C.signal}"/>`)],
-  ["Go / No-Go", "Hold still when it is the wrong colour.", G(`<rect x="3" y="5" width="8" height="14" fill="${C.signal}"/><rect x="13" y="5" width="8" height="14" ${P2}/>`)],
+  ["Go / No-Go", "Hold still when it is the wrong color.", G(`<rect x="3" y="5" width="8" height="14" fill="${C.signal}"/><rect x="13" y="5" width="8" height="14" ${P2}/>`)],
   ["Choice", "Four quadrants. Tap the one that lit.", G(`<rect x="3" y="3" width="8" height="8" fill="${C.signal}"/><rect x="13" y="3" width="8" height="8" ${P2}/><rect x="3" y="13" width="8" height="8" ${P2}/><rect x="13" y="13" width="8" height="8" ${P2}/>`)],
-  ["Colour search", "Four tiles sit there. One flashes.", G(`<rect x="3" y="4" width="18" height="4" fill="${C.signal}"/><rect x="3" y="10" width="18" height="4" ${P2}/><rect x="3" y="16" width="18" height="4" ${P2}/>`)],
+  ["Color search", "Four tiles sit there. One flashes.", G(`<rect x="3" y="4" width="18" height="4" fill="${C.signal}"/><rect x="3" y="10" width="18" height="4" ${P2}/><rect x="3" y="16" width="18" height="4" ${P2}/>`)],
   ["Shape search", "Find the square among the rest.", G(`<circle cx="7" cy="8" r="4" ${P2}/><path d="M17 4 L21 12 L13 12 Z" ${P2}/><rect x="8" y="15" width="8" height="7" fill="${C.signal}"/>`)],
   ["Flanker", "Obey the middle arrow, ignore its neighbours.", G(`<path d="M4 7 L8 12 L4 17" ${P2}/><path d="M11 7 L15 12 L11 17" ${P2}/><path d="M20 7 L16 12 L20 17" fill="none" stroke="${C.signal}" stroke-width="2.2"/>`)],
   ["Audio", "React to a tone. The screen stays dark.", G(`<rect x="3" y="9" width="5" height="6" fill="${C.signal}"/><path d="M12 6 A7 7 0 0 1 12 18" ${P2}/><path d="M16 3 A11 11 0 0 1 16 21" ${P2}/>`)],
   ["Haptic", "React to the buzz. Nothing to see at all.", G(`<rect x="9" y="4" width="6" height="16" fill="${C.signal}"/><path d="M4 8 V16 M20 8 V16" ${P2}/>`)],
-  ["Peripheral", "Eyes centre. Catch the edges, faster and faster.", G(`<circle cx="12" cy="12" r="2.2" fill="currentColor"/><rect x="1" y="9" width="5" height="6" fill="${C.signal}"/><rect x="18" y="9" width="5" height="6" ${P2}/>`)],
+  ["Peripheral", "Eyes center. Catch the edges, faster and faster.", G(`<circle cx="12" cy="12" r="2.2" fill="currentColor"/><rect x="1" y="9" width="5" height="6" fill="${C.signal}"/><rect x="18" y="9" width="5" height="6" ${P2}/>`)],
   ["Sweep", "Clear every lit cell. Then one more.", G(`<circle cx="4" cy="4" r="2.4" fill="${C.signal}"/><circle cx="12" cy="12" r="2.4" fill="${C.signal}"/><circle cx="20" cy="4" r="2.4" ${P2}/><circle cx="4" cy="20" r="2.4" ${P2}/><circle cx="20" cy="20" r="2.4" ${P2}/>`)],
   ["Sequence", "Repeat the pattern, in order.", G(`<rect x="3" y="15" width="6" height="6" fill="${C.signal}"/><rect x="9" y="9" width="6" height="6" ${P2}/><rect x="15" y="3" width="6" height="6" ${P2}/>`)],
   ["Track", "Keep your finger on it. Once per hand.", G(`<path d="M3 16 C 8 4, 16 20, 21 8" ${P2}/><circle cx="15" cy="12" r="4.5" fill="none" stroke="${C.signal}" stroke-width="2.2"/>`)],
@@ -74,7 +74,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chronax</title>
-<meta name="description" content="A reaction time tester and trainer that shows its working. Measured on touch down, with the device lag subtracted in the open rather than hidden.">
+<meta name="description" content="A reaction time trainer that shows its working. Attention is measurable and trainable. Thirteen drills, honest measurement, and your own numbers over months rather than a single score.">
 <meta name="theme-color" content="${C.bg}">
 <link rel="canonical" href="${SITE}chronax/">
 
@@ -82,10 +82,14 @@ const html = `<!doctype html>
 <meta property="og:site_name" content="Prits Apps">
 <meta property="og:url" content="${SITE}chronax/">
 <meta property="og:title" content="Chronax">
-<meta property="og:description" content="Most reaction apps report your reflexes plus their own lag and call it your score. This one shows the difference.">
+<meta property="og:description" content="Attention is trainable, and it is measurable. A reaction trainer that shows its working instead of handing you a number to trust.">
+<meta property="og:image" content="${SITE}chronax/og.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chronax">
-<meta name="twitter:description" content="Most reaction apps report your reflexes plus their own lag and call it your score. This one shows the difference.">
+<meta name="twitter:description" content="Attention is trainable, and it is measurable. A reaction trainer that shows its working instead of handing you a number to trust.">
+<meta name="twitter:image" content="${SITE}chronax/og.png">
 
 <link rel="icon" href="/chronax/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -211,16 +215,19 @@ footer .sp{color:var(--ghost)}
 
 <!-- 1. the test -->
 <section class="sec" id="s1"><div class="inner">
-  <div class="kicker reveal">Reaction time, measured honestly</div>
-  <h1 class="reveal d1">Most of these apps<br>are timing themselves.</h1>
-  <p class="lede reveal d2">A reaction test reports your reflexes <b>plus the lag of the screen,
-  the digitizer and the software</b> in one number, and calls the total your score. Chronax separates
-  them and shows you both. Try it here first, this is the real thing.</p>
+  <div class="kicker reveal">A reaction trainer, not a party trick</div>
+  <h1 class="reveal d1">Attention is trainable.<br>It is also measurable.</h1>
+  <p class="lede reveal d2">We have spent fifteen years teaching ourselves to skim, swipe and move
+  on. Whatever that has done to anyone's focus, <b>the components of it can be measured</b>: how
+  fast you respond, how well you hold still when you should, how much a distraction costs you. Not
+  once, for a screenshot. Repeatedly, over months, until the trend means something.</p>
+  <p class="lede reveal d2" style="margin-top:16px">Start with the measuring, because almost every
+  app in this category gets it wrong. This is a real test, running right here.</p>
 
   <div class="rig reveal d3">
     <div class="pad" id="pad" role="button" tabindex="0" aria-label="Reaction test">
       <span class="cue" id="cue">Click to arm</span>
-      <span class="sub" id="sub">Then click the instant it fills. The wait is randomised, so counting will not help.</span>
+      <span class="sub" id="sub">Then click the instant it fills. The wait is randomized, so counting will not help.</span>
     </div>
     <dl class="readout">
       <div><dt>Raw</dt><dd class="mono" id="r-raw">--</dd></div>
@@ -248,7 +255,10 @@ footer .sp{color:var(--ghost)}
 <!-- 3. honesty -->
 <section class="sec" id="s3"><div class="inner">
   <div class="kicker reveal">What it refuses to do</div>
-  <h2 class="reveal d1">The rules that make the number worth having.</h2>
+  <h2 class="reveal d1">A training number is worthless if the measurement drifts.</h2>
+  <p class="lede reveal d1" style="margin-bottom:6px">You cannot train against a figure that moves
+  for reasons that are not you. Most of these rules exist to keep a month of progress from being
+  swallowed by measurement noise.</p>
   <ul class="facts reveal d2">
     <li><span class="n">01</span><span><b>Scored on touch down, never on release.</b> Timing the
       finger coming back up adds 40 to 80 ms and flatters everyone equally.</span></li>
@@ -269,8 +279,9 @@ footer .sp{color:var(--ghost)}
   <div class="kicker reveal">Thirteen solo drills</div>
   <h2 class="reveal d1">Reaction is not one thing.</h2>
   <p class="lede reveal d2">Speed, inhibition, choice, search, interference, sound, touch, the edge
-  of your vision, tracking, prediction. <b>A rotation assigns you a pair each day</b>, so a week
-  covers all of it rather than the two you happen to be good at.</p>
+  of your vision, tracking, prediction. Left to pick, everyone runs the drill they are already best
+  at, which is the one with the least left to teach them. <b>A rotation assigns you a pair each
+  day</b>, so a week covers all of it instead of the same two.</p>
   <ul class="drills reveal d2">${drillRows}</ul>
 </div></section>
 
@@ -291,14 +302,19 @@ footer .sp{color:var(--ghost)}
 
 <!-- 6. close -->
 <section class="sec" id="s6"><div class="inner">
-  <div class="kicker reveal q">One colour, one meaning</div>
-  <h2 class="reveal d1">This page never changes colour. Neither does the app.</h2>
-  <p class="lede reveal d2">Everything here is graphite and hairlines, and the single bright thing
-  is the one you were meant to react to. <b>That is the whole design rule</b>, and it is a
-  measurement decision as much as a visual one: nothing on screen competes with the stimulus for
-  your attention.</p>
+  <div class="kicker reveal q">What this is, and is not</div>
+  <h2 class="reveal d1">It will not fix your brain. It will show you your own numbers.</h2>
+  <p class="lede reveal d2">Chronax makes no medical claim and none is intended. It does not treat
+  anything, diagnose anything, or promise that a drill transfers to the rest of your life.
+  <b>What it does is measure carefully and keep the record</b>, so that if something is changing
+  you will see it in your own figures rather than be told it happened.</p>
+  <p class="lede reveal d2" style="margin-top:16px">Everything here is graphite and hairlines, and
+  the single bright thing on screen is the one you were meant to react to. That is the whole design
+  rule, and it is a measurement decision as much as a visual one: nothing competes with the stimulus
+  for your attention.</p>
   <div class="cta reveal d3">
     <a class="btn" href="/">The rest of Prits Apps</a>
+    <a class="btn ghost" href="/chronax/privacy/">Privacy policy</a>
   </div>
   <p class="small reveal d3" style="margin-top:18px">In testing on TestFlight. iOS first.</p>
 </div></section>

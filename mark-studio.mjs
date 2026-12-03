@@ -9,7 +9,7 @@
 // constructed look the wordmark's grotesk already has.
 // Two shades of the same ice, because the separator has two jobs on two
 // grounds. On the site it sits on near-black, where #C2D6DE is right. In the
-// mark it sits touching near-white letters, and at 16px a pale blue-grey next
+// mark it sits touching near-white letters, and at 16px a pale blue-gray next
 // to white is barely a separator at all, so it goes a few steps deeper to stay
 // the thing that identifies the wordmark.
 export const BG = "#0E1014", INK = "#E9EBF0", ACCENT = "#9FBECB";

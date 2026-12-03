@@ -18,14 +18,14 @@ const ACCENT = process.env.ACCENT || "#C2D6DE";   // the one color the studio ow
 const OUT = process.env.OUT || "index.html";
 
 // A tonal run through neutrals rather than a tour of other people's palettes.
-// Each app's own colour appears only as an accent, never as the ground. You
+// Each app's own color appears only as an accent, never as the ground. You
 // In?'s own site is the one that isn't dark, the same exception Hit 50 used
 // to be, so its section runs on its real Sunset Runway paper instead of
 // pretending to be graphite like everything else here.
 const P = {
   ink:    { bg:"#0E1014", surf:"#181B21", accent:ACCENT,   ink:"#E9EBF0" },
   slate:  { bg:"#13161B", surf:"#1D2128", accent:"#E8C547", ink:"#E9EBF0" },  // ScripBook
-  steel:  { bg:"#111316", surf:"#1B1E23", accent:"#8C6B35", ink:"#E9EBF0" },  // Decide Already, dark brass
+  steel:  { bg:"#3B3531", surf:"#473F3A", accent:"#C87941", ink:"#F6F1EA" },  // Decide Already, warm graphite under live copper
   sunset: { bg:"#F3E6D4", surf:"#FBF3E7", accent:"#D9622B", ink:"#2B1D14" },  // You In?'s own paper
   signal: { bg:"#0D0F12", surf:"#13161A", accent:"#CDFF4A", ink:"#EAECEF" },  // Chronax, graphite and one lime
   coal:   { bg:"#08090B", surf:"#121418", accent:ACCENT,   ink:"#E9EBF0" },
@@ -347,11 +347,14 @@ footer .sp{margin:0 9px;opacity:.35}
       <div>
         <div class="reveal"><div class="kicker">In testing · iOS first</div>
         <h2>Chronax</h2></div>
-        <div class="reveal d1"><p class="lede">A reaction time tester that shows its working. Every
-        other one reports your reflexes plus the lag of its own screen and software and calls the
-        total your score. Chronax separates them, throws out the taps that were already moving, and
-        leads with how consistent you are rather than how fast, because that is the part that keeps
-        improving. Thirteen drills, six two-player duels, and nothing leaves your phone.</p>
+        <div class="reveal d1"><p class="lede">Attention is trainable, and it is measurable. After
+        fifteen years of teaching ourselves to skim and swipe on, the parts of focus you can
+        actually put a number on are worth watching: how fast you respond, how well you hold still
+        when you should, what a distraction costs you. Chronax measures those honestly, separating
+        your reflexes from its own lag instead of reporting the total, and leads with how consistent
+        you are rather than how fast, because consistency is the part that keeps improving.
+        Thirteen drills on a daily rotation, six two-player duels, nothing leaving your phone, and
+        no claim to be medicine.</p>
         <div class="cta"><a class="btn" href="/chronax/">Read about Chronax</a></div></div>
       </div>
       <div class="reveal d2"><div class="reps">${reps}</div>

@@ -29,7 +29,7 @@ and headless Chrome for the images.
 ## How the pages work
 
 Chronax is the exception and deliberately so. Its one design rule is that
-colour means signal, so its page keeps a single palette throughout and the
+color means signal, so its page keeps a single palette throughout and the
 only saturated thing on it is the stimulus you are meant to react to. The
 hero is a real reaction test rather than a picture of one, measured the way
 the app measures: timed on the frame the fill paints, scored on pointer down,
@@ -76,7 +76,7 @@ which made the mark visibly lopsided.
 
 The separator is a shade deeper inside the mark than on the site. On the page
 the accent sits on near-black and `#C2D6DE` is right; in the mark it touches
-near-white letters, and at 16px a pale blue-grey against white stops reading
+near-white letters, and at 16px a pale blue-gray against white stops reading
 as a separator at all.
 
 At favicon size the wordmark is unreadable, so it contracts to its initials and

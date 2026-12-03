@@ -15,6 +15,70 @@ import { markSvg } from "./mark-studio.mjs";
 import { HEAT, CAT, MIX, ramp } from "./month.mjs";
 
 const STUDIO = process.argv.includes("--studio");
+const CHRONAX = process.argv.includes("--chronax");
+
+// --- Chronax: graphite, one lime, the roster -----------------------------
+// Unlike the other two cards this one does not lean on a single hero image,
+// because the app's point is breadth: a reaction test is not one thing. The
+// thirteen marks say that faster than a sentence can. Only the marks that are
+// targets carry the signal color, same rule as the app and the page.
+if (CHRONAX) {
+  const CB = "#07080A", CL = "#23282E", CL2 = "#2F353D", CI = "#EAECEF",
+        CF = "#5A626B", SIG = "#CDFF4A";
+  const P = 'fill="none" stroke="#EAECEF" stroke-width="2.2"';
+  const M = [
+    `<rect x="5" y="5" width="14" height="14" fill="${SIG}"/>`,
+    `<rect x="3" y="5" width="8" height="14" fill="${SIG}"/><rect x="13" y="5" width="8" height="14" ${P}/>`,
+    `<rect x="3" y="3" width="8" height="8" fill="${SIG}"/><rect x="13" y="3" width="8" height="8" ${P}/><rect x="3" y="13" width="8" height="8" ${P}/><rect x="13" y="13" width="8" height="8" ${P}/>`,
+    `<rect x="3" y="4" width="18" height="4" fill="${SIG}"/><rect x="3" y="10" width="18" height="4" ${P}/><rect x="3" y="16" width="18" height="4" ${P}/>`,
+    `<circle cx="7" cy="8" r="4" ${P}/><path d="M17 4 L21 12 L13 12 Z" ${P}/><rect x="8" y="15" width="8" height="7" fill="${SIG}"/>`,
+    `<path d="M4 7 L8 12 L4 17" ${P}/><path d="M11 7 L15 12 L11 17" ${P}/><path d="M20 7 L16 12 L20 17" fill="none" stroke="${SIG}" stroke-width="2.2"/>`,
+    `<rect x="3" y="9" width="5" height="6" fill="${SIG}"/><path d="M12 6 A7 7 0 0 1 12 18" ${P}/><path d="M16 3 A11 11 0 0 1 16 21" ${P}/>`,
+    `<rect x="9" y="4" width="6" height="16" fill="${SIG}"/><path d="M4 8 V16 M20 8 V16" ${P}/>`,
+    `<circle cx="12" cy="12" r="2.2" fill="${CI}"/><rect x="1" y="9" width="5" height="6" fill="${SIG}"/><rect x="18" y="9" width="5" height="6" ${P}/>`,
+    `<circle cx="4" cy="4" r="2.4" fill="${SIG}"/><circle cx="12" cy="12" r="2.4" fill="${SIG}"/><circle cx="20" cy="4" r="2.4" ${P}/><circle cx="4" cy="20" r="2.4" ${P}/><circle cx="20" cy="20" r="2.4" ${P}/>`,
+    `<rect x="3" y="15" width="6" height="6" fill="${SIG}"/><rect x="9" y="9" width="6" height="6" ${P}/><rect x="15" y="3" width="6" height="6" ${P}/>`,
+    `<path d="M3 16 C 8 4, 16 20, 21 8" ${P}/><circle cx="15" cy="12" r="4.5" fill="none" stroke="${SIG}" stroke-width="2.2"/>`,
+    `<rect x="3" y="7" width="6" height="10" fill="${SIG}"/><path d="M19 3 V21" ${P}/><path d="M11 12 H16" fill="none" stroke="#EAECEF" stroke-width="1.4" stroke-dasharray="2 2"/>`,
+  ];
+  const cells = M.map(
+    (m) =>
+      `<i><svg viewBox="0 0 24 24" width="40" height="40">${m}</svg></i>`,
+  ).join("");
+
+  fs.writeFileSync(
+    "src/og-chronax.html",
+    `<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:${CB};color:${CI};display:flex;flex-direction:column;justify-content:center;
+padding:0 76px;position:relative;
+font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+-webkit-font-smoothing:antialiased}
+h1{font-size:54px;line-height:1.08;letter-spacing:-.035em;font-weight:700;max-width:19ch}
+p{color:${CF};font-size:21px;margin-top:18px;max-width:46ch;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:44px;max-width:700px}
+.grid i{aspect-ratio:1;border:1px solid ${CL2};border-radius:3px;
+display:flex;align-items:center;justify-content:center}
+.wm{position:absolute;right:76px;bottom:58px;display:flex;align-items:center;gap:14px}
+.wm span{font:500 19px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;
+text-transform:uppercase;color:${CI}}
+.rule{position:absolute;left:0;right:0;top:0;height:5px;background:${SIG}}
+</style></head><body>
+<div class="rule"></div>
+<h1>Thirteen drills.<br>One honest number.</h1>
+<p>Reaction training that shows its working, and keeps the record on your phone.</p>
+<div class="grid">${cells}</div>
+<div class="wm">
+  <svg viewBox="0 0 100 100" width="40" height="40"><path d="M12 10 H88 V32 H34 V68 H88 V90 H12 Z" fill="${CI}"/><rect x="52" y="41" width="18" height="18" fill="${SIG}"/></svg>
+  <span>Chronax</span>
+</div>
+</body></html>`,
+  );
+  console.log("wrote src/og-chronax.html");
+  process.exit(0);
+}
+
 
 // --- ScripBook: warm, gold, the calendar ---------------------------------
 const BG = "#241F14", SURF = "#332C1E", GOLD = "#E8C547", INK = "#F6F3EC";
