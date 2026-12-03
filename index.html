@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prits Apps</title>
-<meta name="description" content="Small apps made by one person. A budgeting app that keeps everything on your phone, and a shared board anyone can plan a trip on.">
+<meta name="description" content="Small apps made by one person. A budgeting app that keeps everything on your phone, a way to settle any argument, and a reaction tester that shows its working.">
 <meta name="theme-color" content="#0E1014">
 <link rel="canonical" href="https://pritsapps.com/">
 
@@ -100,6 +100,14 @@ transition:opacity .5s,transform .5s;transition-delay:calc(var(--i)*19ms)}
 .d u b{display:block}
 /* Spelling out what the colors mean, so the month reads as a scale rather
    than as decoration. */
+.reps{display:flex;align-items:flex-end;gap:4px;height:188px;max-width:400px;
+border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);padding-bottom:1px}
+.reps b{flex:1;height:0;border-radius:1px;background:color-mix(in srgb,var(--ink) 24%,transparent);
+transition:height .8s cubic-bezier(.4,0,.2,1);transition-delay:calc(var(--i)*22ms)}
+.on .reps b{height:var(--h)}
+.repleg{display:flex;justify-content:space-between;margin-top:12px;max-width:400px}
+.repleg span{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;
+color:color-mix(in srgb,var(--ink) 42%,transparent)}
 .leg{display:flex;align-items:center;gap:10px;margin-top:14px;max-width:400px;
 font:400 10.5px "IBM Plex Mono",monospace;letter-spacing:.11em;text-transform:uppercase;
 color:var(--muted);transition:color .8s}
@@ -213,6 +221,25 @@ footer .sp{margin:0 9px;opacity:.35}
   </div>
 </section>
 
+<section class="sec" data-bg="#0D0F12" data-surf="#13161A" data-accent="#CDFF4A" data-ink="#EAECEF" data-muted="rgba(234, 236, 239, .58)">
+  <div class="inner">
+    <div class="split">
+      <div>
+        <div class="reveal"><div class="kicker">In testing · iOS first</div>
+        <h2>Chronax</h2></div>
+        <div class="reveal d1"><p class="lede">A reaction time tester that shows its working. Every
+        other one reports your reflexes plus the lag of its own screen and software and calls the
+        total your score. Chronax separates them, throws out the taps that were already moving, and
+        leads with how consistent you are rather than how fast, because that is the part that keeps
+        improving. Thirteen drills, six two-player duels, and nothing leaves your phone.</p>
+        <div class="cta"><a class="btn" href="/chronax/">Read about Chronax</a></div></div>
+      </div>
+      <div class="reveal d2"><div class="reps"><b style="--h:58%;--i:0"></b><b style="--h:71%;--i:1"></b><b style="--h:49%;--i:2"></b><b style="--h:66%;--i:3"></b><b style="--h:80%;--i:4"></b><b style="--h:44%;--i:5"></b><b style="--h:62%;--i:6"></b><b style="--h:75%;--i:7"></b><b style="--h:53%;--i:8"></b><b style="--h:69%;--i:9"></b><b style="--h:41%;--i:10;background:var(--accent)"></b><b style="--h:64%;--i:11"></b><b style="--h:57%;--i:12"></b><b style="--h:73%;--i:13"></b><b style="--h:47%;--i:14"></b><b style="--h:61%;--i:15"></b><b style="--h:86%;--i:16"></b><b style="--h:52%;--i:17"></b><b style="--h:68%;--i:18"></b><b style="--h:55%;--i:19"></b><b style="--h:63%;--i:20"></b><b style="--h:45%;--i:21"></b><b style="--h:70%;--i:22"></b><b style="--h:59%;--i:23"></b><b style="--h:77%;--i:24"></b><b style="--h:50%;--i:25"></b><b style="--h:65%;--i:26"></b><b style="--h:43%;--i:27"></b><b style="--h:72%;--i:28"></b><b style="--h:56%;--i:29"></b></div>
+      <div class="repleg"><span>One session, every rep</span><span>Fastest lit</span></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" data-bg="#F3E6D4" data-surf="#FBF3E7" data-accent="#D9622B" data-ink="#2B1D14" data-muted="rgba(43, 29, 20, .58)">
   <div class="inner">
     <div class="split">
@@ -272,6 +299,7 @@ footer .sp{margin:0 9px;opacity:.35}
   Prits Apps LLC<span class="sp">·</span>
   <a href="/scripbook/">ScripBook</a><span class="sp">·</span>
   <a href="/decide-already/">Decide Already</a><span class="sp">·</span>
+  <a href="/chronax/">Chronax</a><span class="sp">·</span>
   <a href="https://you-in-app.vercel.app">You In?</a><span class="sp">·</span>
   <a href="/privacy/">Privacy</a><span class="sp">·</span>
   <a href="https://ko-fi.com/pritsapps">Tip jar</a>

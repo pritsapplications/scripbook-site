@@ -27,6 +27,7 @@ const P = {
   slate:  { bg:"#13161B", surf:"#1D2128", accent:"#E8C547", ink:"#E9EBF0" },  // ScripBook
   steel:  { bg:"#111316", surf:"#1B1E23", accent:"#8C6B35", ink:"#E9EBF0" },  // Decide Already, dark brass
   sunset: { bg:"#F3E6D4", surf:"#FBF3E7", accent:"#D9622B", ink:"#2B1D14" },  // You In?'s own paper
+  signal: { bg:"#0D0F12", surf:"#13161A", accent:"#CDFF4A", ink:"#EAECEF" },  // Chronax, graphite and one lime
   coal:   { bg:"#08090B", surf:"#121418", accent:ACCENT,   ink:"#E9EBF0" },
 };
 const muted = (hex) => {
@@ -112,12 +113,20 @@ for (let d = 1; d <= 28; d++) {
     : `<div class="d" style="--i:${d}"><s>${d}</s></div>`;
 }
 
+// Chronax's own chart: every rep of a session in order, the fastest one lit.
+// Graphite bars and a single accent, which is the app's entire design rule.
+const REPS = [58,71,49,66,80,44,62,75,53,69,41,64,57,73,47,61,86,52,68,55,
+              63,45,70,59,77,50,65,43,72,56];
+const reps = REPS.map((h,i)=>
+  `<b style="--h:${h}%;--i:${i}${h===Math.min(...REPS)?';background:var(--accent)':''}"></b>`
+).join("");
+
 const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prits Apps</title>
-<meta name="description" content="Small apps made by one person. A budgeting app that keeps everything on your phone, and a shared board anyone can plan a trip on.">
+<meta name="description" content="Small apps made by one person. A budgeting app that keeps everything on your phone, a way to settle any argument, and a reaction tester that shows its working.">
 <meta name="theme-color" content="${P.ink.bg}">
 <link rel="canonical" href="${SITE}">
 
@@ -214,6 +223,14 @@ transition:opacity .5s,transform .5s;transition-delay:calc(var(--i)*19ms)}
 .d u b{display:block}
 /* Spelling out what the colors mean, so the month reads as a scale rather
    than as decoration. */
+.reps{display:flex;align-items:flex-end;gap:4px;height:188px;max-width:400px;
+border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);padding-bottom:1px}
+.reps b{flex:1;height:0;border-radius:1px;background:color-mix(in srgb,var(--ink) 24%,transparent);
+transition:height .8s cubic-bezier(.4,0,.2,1);transition-delay:calc(var(--i)*22ms)}
+.on .reps b{height:var(--h)}
+.repleg{display:flex;justify-content:space-between;margin-top:12px;max-width:400px}
+.repleg span{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;
+color:color-mix(in srgb,var(--ink) 42%,transparent)}
 .leg{display:flex;align-items:center;gap:10px;margin-top:14px;max-width:400px;
 font:400 10.5px "IBM Plex Mono",monospace;letter-spacing:.11em;text-transform:uppercase;
 color:var(--muted);transition:color .8s}
@@ -324,6 +341,25 @@ footer .sp{margin:0 9px;opacity:.35}
   </div>
 </section>
 
+<section class="sec" ${attrs("signal")}>
+  <div class="inner">
+    <div class="split">
+      <div>
+        <div class="reveal"><div class="kicker">In testing · iOS first</div>
+        <h2>Chronax</h2></div>
+        <div class="reveal d1"><p class="lede">A reaction time tester that shows its working. Every
+        other one reports your reflexes plus the lag of its own screen and software and calls the
+        total your score. Chronax separates them, throws out the taps that were already moving, and
+        leads with how consistent you are rather than how fast, because that is the part that keeps
+        improving. Thirteen drills, six two-player duels, and nothing leaves your phone.</p>
+        <div class="cta"><a class="btn" href="/chronax/">Read about Chronax</a></div></div>
+      </div>
+      <div class="reveal d2"><div class="reps">${reps}</div>
+      <div class="repleg"><span>One session, every rep</span><span>Fastest lit</span></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" ${attrs("sunset")}>
   <div class="inner">
     <div class="split">
@@ -368,6 +404,7 @@ footer .sp{margin:0 9px;opacity:.35}
   Prits Apps LLC<span class="sp">·</span>
   <a href="/scripbook/">ScripBook</a><span class="sp">·</span>
   <a href="/decide-already/">Decide Already</a><span class="sp">·</span>
+  <a href="/chronax/">Chronax</a><span class="sp">·</span>
   <a href="https://you-in-app.vercel.app">You In?</a><span class="sp">·</span>
   <a href="/privacy/">Privacy</a><span class="sp">·</span>
   <a href="https://ko-fi.com/pritsapps">Tip jar</a>

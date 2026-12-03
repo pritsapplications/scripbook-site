@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Builds the whole site: studio home, the ScripBook page, both icon sets
-# and both link preview cards.
+# Builds the whole site: studio home, the ScripBook and Chronax pages, both
+# icon sets and both link preview cards.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 node studio.mjs
 node build.mjs
+node chronax.mjs
 node import.mjs
 ./favicon.sh > /dev/null && echo "built icons: p.a at the root, S grid in scripbook/"
 ./og.sh > /dev/null && echo "built og.png and scripbook/og.png"

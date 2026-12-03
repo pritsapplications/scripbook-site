@@ -14,6 +14,8 @@ and headless Chrome for the images.
 | --- | --- | --- |
 | `index.html` | `studio.mjs` | Studio home: who this is, the apps, how they're built |
 | `scripbook/index.html` | `build.mjs` | The ScripBook product page |
+| `chronax/index.html` | `chronax.mjs` | The Chronax product page, with a working reaction test in the hero |
+| `chronax/icon.svg` | `chronax.mjs` | Chronax icons, the app's solid C mark |
 | `og.png` | `og.sh --studio` | Link preview card for the home |
 | `scripbook/og.png` | `og.sh` | Link preview card for ScripBook |
 | `favicon.ico`, `icon.svg`, `apple-touch-icon.png` | `favicon.sh` | Studio icons, the `p.a` mark |
@@ -26,8 +28,17 @@ and headless Chrome for the images.
 
 ## How the pages work
 
-Both use the same technique: full-viewport sections, each carrying a palette,
-repainted as you scroll by an IntersectionObserver that sets CSS custom
+Chronax is the exception and deliberately so. Its one design rule is that
+colour means signal, so its page keeps a single palette throughout and the
+only saturated thing on it is the stimulus you are meant to react to. The
+hero is a real reaction test rather than a picture of one, measured the way
+the app measures: timed on the frame the fill paints, scored on pointer down,
+anything under 120ms discarded as a guess, and the modelled device offset
+shown rather than folded in silently.
+
+The other two use the same technique: full-viewport sections, each carrying a
+palette, repainted as you scroll by an IntersectionObserver that sets CSS
+custom
 properties on `:root`. Reveals fire once and stay revealed, because re-hiding
 on the way back up reads as a bug. `prefers-reduced-motion` disables all of it.
 
