@@ -50,6 +50,9 @@ const DRILLS = [
   ["Haptic", "React to the buzz. Nothing to see at all.", G(`<rect x="9" y="4" width="6" height="16" fill="${C.signal}"/><path d="M4 8 V16 M20 8 V16" ${P2}/>`)],
   ["Peripheral", "Eyes center. Catch the edges, faster and faster.", G(`<circle cx="12" cy="12" r="2.2" fill="currentColor"/><rect x="1" y="9" width="5" height="6" fill="${C.signal}"/><rect x="18" y="9" width="5" height="6" ${P2}/>`)],
   ["Sweep", "Clear every lit cell. Then one more.", G(`<circle cx="4" cy="4" r="2.4" fill="${C.signal}"/><circle cx="12" cy="12" r="2.4" fill="${C.signal}"/><circle cx="20" cy="4" r="2.4" ${P2}/><circle cx="4" cy="20" r="2.4" ${P2}/><circle cx="20" cy="20" r="2.4" ${P2}/>`)],
+  ["Sweep: Steady", "Same grid, same size. More of them.", G(`<rect x="2" y="4" width="5" height="5" fill="${C.signal}"/><rect x="10" y="4" width="5" height="5" ${P2}/><rect x="18" y="4" width="4" height="5" ${P2}/><rect x="2" y="15" width="5" height="5" ${P2}/><rect x="10" y="15" width="5" height="5" fill="${C.signal}"/><rect x="18" y="15" width="4" height="5" ${P2}/>`)],
+  ["Sweep: Shapes", "Clear the squares, leave the rest.", G(`<rect x="3" y="3" width="7" height="7" fill="${C.signal}"/><circle cx="17.5" cy="6.5" r="3.5" ${P2}/><path d="M6.5 13 L10 16.5 L6.5 20 L3 16.5 Z" ${P2}/><rect x="14" y="13" width="7" height="7" fill="${C.signal}"/>`)],
+  ["Sweep: Shades", "Clear the bright ones, leave the dim.", G(`<rect x="3" y="3" width="7" height="7" fill="${C.signal}"/><rect x="14" y="3" width="7" height="7" fill="${C.signal}" opacity="0.35"/><rect x="3" y="14" width="7" height="7" fill="${C.signal}" opacity="0.35"/><rect x="14" y="14" width="7" height="7" fill="${C.signal}"/>`)],
   ["Sequence", "Repeat the pattern, in order.", G(`<rect x="3" y="15" width="6" height="6" fill="${C.signal}"/><rect x="9" y="9" width="6" height="6" ${P2}/><rect x="15" y="3" width="6" height="6" ${P2}/>`)],
   ["Track", "Keep your finger on it. Once per hand.", G(`<path d="M3 16 C 8 4, 16 20, 21 8" ${P2}/><circle cx="15" cy="12" r="4.5" fill="none" stroke="${C.signal}" stroke-width="2.2"/>`)],
   ["Predict", "Tap exactly as it crosses the line.", G(`<rect x="3" y="7" width="6" height="10" fill="${C.signal}"/><path d="M19 3 V21" ${P2}/><path d="M11 12 H16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/>`)],
@@ -74,7 +77,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chronax</title>
-<meta name="description" content="A reaction time trainer that shows its working. Attention is measurable and trainable. Thirteen drills, honest measurement, and your own numbers over months rather than a single score.">
+<meta name="description" content="A reaction time trainer that shows its working. Attention is measurable and trainable. Sixteen drills, honest measurement, and your own numbers over months rather than a single score.">
 <meta name="theme-color" content="${C.bg}">
 <link rel="canonical" href="${SITE}chronax/">
 
@@ -276,7 +279,7 @@ footer .sp{color:var(--ghost)}
 
 <!-- 4. drills -->
 <section class="sec" id="s4"><div class="inner">
-  <div class="kicker reveal">Thirteen solo drills</div>
+  <div class="kicker reveal">Sixteen solo drills</div>
   <h2 class="reveal d1">Reaction is not one thing.</h2>
   <p class="lede reveal d2">Speed, inhibition, choice, search, interference, sound, touch, the edge
   of your vision, tracking, prediction. Left to pick, everyone runs the drill they are already best

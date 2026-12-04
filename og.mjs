@@ -37,6 +37,9 @@ if (CHRONAX) {
     `<rect x="9" y="4" width="6" height="16" fill="${SIG}"/><path d="M4 8 V16 M20 8 V16" ${P}/>`,
     `<circle cx="12" cy="12" r="2.2" fill="${CI}"/><rect x="1" y="9" width="5" height="6" fill="${SIG}"/><rect x="18" y="9" width="5" height="6" ${P}/>`,
     `<circle cx="4" cy="4" r="2.4" fill="${SIG}"/><circle cx="12" cy="12" r="2.4" fill="${SIG}"/><circle cx="20" cy="4" r="2.4" ${P}/><circle cx="4" cy="20" r="2.4" ${P}/><circle cx="20" cy="20" r="2.4" ${P}/>`,
+    `<rect x="2" y="4" width="5" height="5" fill="${SIG}"/><rect x="10" y="4" width="5" height="5" ${P}/><rect x="18" y="4" width="4" height="5" ${P}/><rect x="2" y="15" width="5" height="5" ${P}/><rect x="10" y="15" width="5" height="5" fill="${SIG}"/><rect x="18" y="15" width="4" height="5" ${P}/>`,
+    `<rect x="3" y="3" width="7" height="7" fill="${SIG}"/><circle cx="17.5" cy="6.5" r="3.5" ${P}/><path d="M6.5 13 L10 16.5 L6.5 20 L3 16.5 Z" ${P}/><rect x="14" y="13" width="7" height="7" fill="${SIG}"/>`,
+    `<rect x="3" y="3" width="7" height="7" fill="${SIG}"/><rect x="14" y="3" width="7" height="7" fill="${SIG}" opacity="0.35"/><rect x="3" y="14" width="7" height="7" fill="${SIG}" opacity="0.35"/><rect x="14" y="14" width="7" height="7" fill="${SIG}"/>`,
     `<rect x="3" y="15" width="6" height="6" fill="${SIG}"/><rect x="9" y="9" width="6" height="6" ${P}/><rect x="15" y="3" width="6" height="6" ${P}/>`,
     `<path d="M3 16 C 8 4, 16 20, 21 8" ${P}/><circle cx="15" cy="12" r="4.5" fill="none" stroke="${SIG}" stroke-width="2.2"/>`,
     `<rect x="3" y="7" width="6" height="10" fill="${SIG}"/><path d="M19 3 V21" ${P}/><path d="M11 12 H16" fill="none" stroke="#EAECEF" stroke-width="1.4" stroke-dasharray="2 2"/>`,
@@ -57,7 +60,7 @@ font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-s
 -webkit-font-smoothing:antialiased}
 h1{font-size:54px;line-height:1.08;letter-spacing:-.035em;font-weight:700;max-width:19ch}
 p{color:${CF};font-size:21px;margin-top:18px;max-width:46ch;line-height:1.45}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:44px;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:15px;margin-top:40px;max-width:760px}
 .grid i{aspect-ratio:1;border:1px solid ${CL2};border-radius:3px;
 display:flex;align-items:center;justify-content:center}
 .wm{position:absolute;right:76px;bottom:58px;display:flex;align-items:center;gap:14px}
@@ -66,7 +69,7 @@ text-transform:uppercase;color:${CI}}
 .rule{position:absolute;left:0;right:0;top:0;height:5px;background:${SIG}}
 </style></head><body>
 <div class="rule"></div>
-<h1>Thirteen drills.<br>One honest number.</h1>
+<h1>Sixteen drills.<br>One honest number.</h1>
 <p>Reaction training that shows its working, and keeps the record on your phone.</p>
 <div class="grid">${cells}</div>
 <div class="wm">

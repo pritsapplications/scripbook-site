@@ -128,12 +128,15 @@ const CX_MARKS = [
   `<rect x="9" y="4" width="6" height="16" fill="var(--accent)"/><path d="M4 8 V16 M20 8 V16" ${CXP}/>`,
   `<circle cx="12" cy="12" r="2.2" fill="currentColor"/><rect x="1" y="9" width="5" height="6" fill="var(--accent)"/><rect x="18" y="9" width="5" height="6" ${CXP}/>`,
   `<circle cx="4" cy="4" r="2.4" fill="var(--accent)"/><circle cx="12" cy="12" r="2.4" fill="var(--accent)"/><circle cx="20" cy="4" r="2.4" ${CXP}/><circle cx="4" cy="20" r="2.4" ${CXP}/><circle cx="20" cy="20" r="2.4" ${CXP}/>`,
+  `<rect x="2" y="4" width="5" height="5" fill="var(--accent)"/><rect x="10" y="4" width="5" height="5" ${CXP}/><rect x="18" y="4" width="4" height="5" ${CXP}/><rect x="2" y="15" width="5" height="5" ${CXP}/><rect x="10" y="15" width="5" height="5" fill="var(--accent)"/><rect x="18" y="15" width="4" height="5" ${CXP}/>`,
+  `<rect x="3" y="3" width="7" height="7" fill="var(--accent)"/><circle cx="17.5" cy="6.5" r="3.5" ${CXP}/><path d="M6.5 13 L10 16.5 L6.5 20 L3 16.5 Z" ${CXP}/><rect x="14" y="13" width="7" height="7" fill="var(--accent)"/>`,
+  `<rect x="3" y="3" width="7" height="7" fill="var(--accent)"/><rect x="14" y="3" width="7" height="7" fill="var(--accent)" opacity="0.35"/><rect x="3" y="14" width="7" height="7" fill="var(--accent)" opacity="0.35"/><rect x="14" y="14" width="7" height="7" fill="var(--accent)"/>`,
   `<rect x="3" y="15" width="6" height="6" fill="var(--accent)"/><rect x="9" y="9" width="6" height="6" ${CXP}/><rect x="15" y="3" width="6" height="6" ${CXP}/>`,
   `<path d="M3 16 C 8 4, 16 20, 21 8" ${CXP}/><circle cx="15" cy="12" r="4.5" fill="none" stroke="var(--accent)" stroke-width="2.2"/>`,
   `<rect x="3" y="7" width="6" height="10" fill="var(--accent)"/><path d="M19 3 V21" ${CXP}/><path d="M11 12 H16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/>`,
 ];
-const CX_NAMES = ["Simple","Go / No-Go","Choice","Color","Shape","Flanker","Audio",
-  "Haptic","Peripheral","Sweep","Sequence","Track","Predict"];
+const CX_NAMES = ["Simple","Go / No-Go","Choice","Color","Shape","Flanker","Audio","Haptic",
+  "Peripheral","Sweep","Sweep: Steady","Sweep: Shapes","Sweep: Shades","Sequence","Track","Predict"];
 const roster = CX_MARKS.map((m, i) =>
   `<i style="--i:${i}" title="${CX_NAMES[i]}"><svg viewBox="0 0 24 24" width="26" height="26">${m}</svg></i>`
 ).join("");
@@ -240,7 +243,7 @@ transition:opacity .5s,transform .5s;transition-delay:calc(var(--i)*19ms)}
 .d u b{display:block}
 /* Spelling out what the colors mean, so the month reads as a scale rather
    than as decoration. */
-.roster{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:400px}
+.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:400px}
 .roster i{aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:var(--ink);
 border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:4px;
 opacity:0;transform:translateY(8px);
@@ -372,12 +375,12 @@ footer .sp{margin:0 9px;opacity:.35}
         when you should, what a distraction costs you. Chronax measures those honestly, separating
         your reflexes from its own lag instead of reporting the total, and leads with how consistent
         you are rather than how fast, because consistency is the part that keeps improving.
-        Thirteen drills on a daily rotation, six two-player duels, nothing leaving your phone, and
+        Sixteen drills on a daily rotation, six two-player duels, nothing leaving your phone, and
         no claim to be medicine.</p>
         <div class="cta"><a class="btn" href="/chronax/">Read about Chronax</a></div></div>
       </div>
       <div class="reveal d2"><div class="roster">${roster}</div>
-      <div class="rosterleg"><span>Thirteen drills</span><span>Targets lit</span></div></div>
+      <div class="rosterleg"><span>Sixteen drills</span><span>Targets lit</span></div></div>
     </div>
   </div>
 </section>
