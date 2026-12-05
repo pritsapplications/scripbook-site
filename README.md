@@ -33,7 +33,7 @@ color means signal, so its page keeps a single palette throughout and the
 only saturated thing on it is the stimulus you are meant to react to. The
 hero is a real reaction test rather than a picture of one, measured the way
 the app measures: timed on the frame the fill paints, scored on pointer down,
-anything under 120ms discarded as a guess, and the modelled device offset
+anything under 120ms discarded as a guess, and the modeled device offset
 shown rather than folded in silently.
 
 The other two use the same technique: full-viewport sections, each carrying a
