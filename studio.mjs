@@ -367,7 +367,7 @@ footer .sp{margin:0 9px;opacity:.35}
   <div class="inner">
     <div class="split">
       <div>
-        <div class="reveal"><div class="kicker">In testing · iOS first</div>
+        <div class="reveal"><div class="kicker">On the App Store · Android coming soon</div>
         <h2>Chronax</h2></div>
         <div class="reveal d1"><p class="lede">Attention is trainable, and it is measurable. After
         fifteen years of teaching ourselves to skim and swipe on, the parts of focus you can
@@ -377,7 +377,8 @@ footer .sp{margin:0 9px;opacity:.35}
         you are rather than how fast, because consistency is the part that keeps improving.
         Sixteen drills on a daily rotation, six two-player duels, nothing leaving your phone, and
         no claim to be medicine.</p>
-        <div class="cta"><a class="btn" href="/chronax/">Read about Chronax</a></div></div>
+        <div class="cta"><a class="btn" href="https://apps.apple.com/us/app/chronax/id6841658102">Get it on the App Store</a>
+        <a class="btn ghost" href="/chronax/">Read about Chronax</a></div></div>
       </div>
       <div class="reveal d2"><div class="roster">${roster}</div>
       <div class="rosterleg"><span>Sixteen drills</span><span>Targets lit</span></div></div>
