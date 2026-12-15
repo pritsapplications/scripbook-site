@@ -45,7 +45,7 @@ const DRILLS = [
   ["Choice", "Four quadrants. Tap the one that lit.", G(`<rect x="3" y="3" width="8" height="8" fill="${C.signal}"/><rect x="13" y="3" width="8" height="8" ${P2}/><rect x="3" y="13" width="8" height="8" ${P2}/><rect x="13" y="13" width="8" height="8" ${P2}/>`)],
   ["Color search", "Four tiles sit there. One flashes.", G(`<rect x="3" y="4" width="18" height="4" fill="${C.signal}"/><rect x="3" y="10" width="18" height="4" ${P2}/><rect x="3" y="16" width="18" height="4" ${P2}/>`)],
   ["Shape search", "Find the square among the rest.", G(`<circle cx="7" cy="8" r="4" ${P2}/><path d="M17 4 L21 12 L13 12 Z" ${P2}/><rect x="8" y="15" width="8" height="7" fill="${C.signal}"/>`)],
-  ["Flanker", "Obey the middle arrow, ignore its neighbours.", G(`<path d="M4 7 L8 12 L4 17" ${P2}/><path d="M11 7 L15 12 L11 17" ${P2}/><path d="M20 7 L16 12 L20 17" fill="none" stroke="${C.signal}" stroke-width="2.2"/>`)],
+  ["Flanker", "Obey the middle arrow, ignore its neighbors.", G(`<path d="M4 7 L8 12 L4 17" ${P2}/><path d="M11 7 L15 12 L11 17" ${P2}/><path d="M20 7 L16 12 L20 17" fill="none" stroke="${C.signal}" stroke-width="2.2"/>`)],
   ["Audio", "React to a tone. The screen stays dark.", G(`<rect x="3" y="9" width="5" height="6" fill="${C.signal}"/><path d="M12 6 A7 7 0 0 1 12 18" ${P2}/><path d="M16 3 A11 11 0 0 1 16 21" ${P2}/>`)],
   ["Haptic", "React to the buzz. Nothing to see at all.", G(`<rect x="9" y="4" width="6" height="16" fill="${C.signal}"/><path d="M4 8 V16 M20 8 V16" ${P2}/>`)],
   ["Peripheral", "Eyes center. Catch the edges, faster and faster.", G(`<circle cx="12" cy="12" r="2.2" fill="currentColor"/><rect x="1" y="9" width="5" height="6" fill="${C.signal}"/><rect x="18" y="9" width="5" height="6" ${P2}/>`)],
