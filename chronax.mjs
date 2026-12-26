@@ -95,8 +95,7 @@ const html = `<!doctype html>
 <meta name="twitter:image" content="${SITE}chronax/og.png">
 
 <link rel="icon" href="/chronax/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{
   --void:${C.void};--bg:${C.bg};--surf:${C.surf};--line:${C.line};--line2:${C.line2};

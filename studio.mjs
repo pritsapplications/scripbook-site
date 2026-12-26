@@ -166,8 +166,7 @@ const html = `<!doctype html>
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{--bg:${P.ink.bg};--surf:${P.ink.surf};--accent:${P.ink.accent};--ink:${P.ink.ink};--muted:${muted(P.ink.ink)}}
 *{box-sizing:border-box;margin:0;padding:0}

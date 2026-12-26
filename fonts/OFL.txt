@@ -1,0 +1,9 @@
+The fonts in this directory are licensed under the SIL Open Font Licence 1.1,
+which permits redistribution. Full text: https://openfontlicense.org
+
+  Space Grotesk
+  Inter
+  IBM Plex Mono
+  Fraunces
+  Bricolage Grotesque
+  Geist
